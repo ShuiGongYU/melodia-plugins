@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-23",
   "plugins": [
     {
       "id": "com.melodia.discordpresence",
@@ -176,6 +176,54 @@
           "url": "https://github.com/rinchao0721/melodia-plugins/releases/download/ffmpeg-decoder-v1.11.1-1/libffmpegJNI-x86_64.so",
           "sha256": "7673fe25c127c57648aa7cfee23004ba89742f3e04eafbbfff2d8b554961d918",
           "size": 1078776
+        }
+      }
+    },
+    {
+      "id": "encrypted-audio-decoder",
+      "version": "1.0.0",
+      "abi": 1,
+      "minAppVersion": "2.7.0",
+      "files": {
+        "arm64-v8a": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-arm64-v8a.so",
+          "sha256": "e19b60cbf933b5c41eaf01b4758ab5a50b3eaf6af5e592d176800e0c7f5be3a0",
+          "size": 323104
+        },
+        "armeabi-v7a": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-armeabi-v7a.so",
+          "sha256": "2c6dc45f400b865c0efc302f4c74dcf6bb07ff038201ba982b46de9dd3f1f906",
+          "size": 224260
+        },
+        "x86_64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-x86_64.so",
+          "sha256": "fb51d30314ba81e07d4331d3d79a2764b86df785b4630cb56f6d90670f349b76",
+          "size": 350008
+        },
+        "windows-x64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/mdc-windows-x64.dll",
+          "sha256": "d7b7dd47e1016a0ff2cad6ce39b35ea1d626e53e85e2a0477a517b35f09e4d86",
+          "size": 223232
+        },
+        "linux-x64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-linux-x64.so",
+          "sha256": "9bfa108c6a294eb289859262f5b52ecc6c988721d0ad6f7feea49f4cef4ae723",
+          "size": 323432
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-linux-arm64.so",
+          "sha256": "1fa83930b9ffcb67d27a6f2da0062275ebcb7636d6a4c8bee87c5a605f44137f",
+          "size": 299656
+        },
+        "macos-arm64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-macos-arm64.dylib",
+          "sha256": "a978748e278544c98b5798a30f53301dead0422fa23a1c1c49f9db113c08092b",
+          "size": 318880
+        },
+        "macos-x64": {
+          "url": "https://github.com/ShuiGongYU/fuck-qq/releases/download/v1.0.0/libmdc-macos-x64.dylib",
+          "sha256": "637c27039d76587b03d4b9118f1e9e14cf8b7ac2f28032fad2e3a961a5e193da",
+          "size": 296040
         }
       }
     }
