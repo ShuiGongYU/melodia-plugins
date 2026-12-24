@@ -12,10 +12,11 @@ private const val OP_CLOSE = 2
 private const val OP_PING = 3
 private const val OP_PONG = 4
 private const val HEADER_SIZE = 8
-private const val MAX_FRAME_SIZE = 1 shl 20
+internal const val MAX_FRAME_SIZE = 1 shl 20
 private const val RPC_VERSION = 1
 private const val POLL_INTERVAL_MS = 200L
-private const val READY_TIMEOUT_MS = 5_000L
+// 短时间内多次连接时 Discord 会拖慢就绪响应，实测最长 26 秒
+private const val READY_TIMEOUT_MS = 30_000L
 private const val MIN_SEND_INTERVAL_MS = 1_000L
 private const val PING_INTERVAL_MS = 10_000L
 private const val STOP_TIMEOUT_MS = 1_000L
@@ -28,12 +29,12 @@ internal fun encodeFrame(op: Int, json: String): ByteArray {
         .putInt(op).putInt(body.size).put(body).array()
 }
 
-// 所有管道操作都在 worker 线程，update 只改目标状态；没有可显示的内容时不主动连接
+// 所有 IPC 操作都在 worker 线程，update 只改目标状态；没有可显示的内容时不主动连接
 internal class DiscordIpcClient(
     private val clientId: String,
     private val pid: Long,
     private val logger: PluginLogger,
-    private val connector: IpcConnector = WindowsPipeConnector
+    private val connector: IpcConnector
 ) {
     @Volatile
     private var desired: String? = null
@@ -76,8 +77,10 @@ internal class DiscordIpcClient(
                 Thread.sleep(POLL_INTERVAL_MS)
             }
         } catch (e: InterruptedException) {
-            Thread.currentThread().interrupt()
+            logger.info("Discord 连接线程收到停止信号")
         } finally {
+            // 带着中断标志写 SocketChannel 会直接关闭通道，清除状态发不出去
+            Thread.interrupted()
             clearAndDisconnect()
         }
     }
@@ -140,7 +143,7 @@ internal class DiscordIpcClient(
     private fun setActivityJson(activity: String?): String =
         "{\"cmd\":\"SET_ACTIVITY\",\"nonce\":\"${++nonce}\",\"args\":{\"pid\":$pid,\"activity\":${activity ?: "null"}}}"
 
-    // 帧没到齐时留到下一轮，避免在管道上阻塞读
+    // 帧没到齐时留到下一轮，避免阻塞读
     private fun drain(link: IpcTransport) {
         while (true) {
             val op = pendingOp
@@ -186,7 +189,7 @@ internal class DiscordIpcClient(
         try {
             transport?.close()
         } catch (e: IOException) {
-            logger.warn("关闭 Discord 管道失败", e)
+            logger.warn("关闭 Discord 连接失败", e)
         }
         transport = null
         ready = false

@@ -5,7 +5,7 @@
     {
       "id": "com.melodia.discordpresence",
       "name": "Discord 听歌状态",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "kind": "native",
       "author": "Melodia",
       "authorUrl": "https://github.com/rinchao0721",
@@ -13,11 +13,11 @@
       "platforms": ["desktop"],
       "apiVersion": "1.0",
       "permissions": ["playback.read"],
-      "source": "https://github.com/rinchao0721/melodia-plugins/tree/discord-presence-v1.0.0/discord-presence",
+      "source": "https://github.com/rinchao0721/melodia-plugins/tree/discord-presence-v1.1.0/discord-presence",
       "download": {
-        "url": "https://github.com/rinchao0721/melodia-plugins/releases/download/discord-presence-v1.0.0/discord-presence.melodiaplugin",
-        "sha256": "ff696a8af78959e95069c7e60b6027aea7bc5e9e67dd4c6b12a59c15444db89a",
-        "size": 34824
+        "url": "https://github.com/rinchao0721/melodia-plugins/releases/download/discord-presence-v1.1.0/discord-presence.melodiaplugin",
+        "sha256": "717ab8f050807cebfa8e31cc4e88e30866df679943cf3e11dc2d6e990b440b78",
+        "size": 38698
       }
     },
     {
