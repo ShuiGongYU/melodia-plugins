@@ -8,11 +8,12 @@ import java.nio.ByteOrder
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-private const val READY = """{"cmd":"DISPATCH","evt":"READY"}"""
+internal const val READY = """{"cmd":"DISPATCH","evt":"READY"}"""
 
-private object SilentLogger : PluginLogger {
+internal object SilentLogger : PluginLogger {
     override fun info(message: String) = Unit
     override fun warn(message: String, error: Throwable?) = Unit
     override fun error(message: String, error: Throwable?) = Unit
@@ -161,7 +162,9 @@ class DiscordIpcClientTest {
     fun handshakeTimeoutDropsConnection() {
         client.update("{}")
         client.step(0)
-        client.step(5_000)
+        client.step(29_999)
+        assertFalse(pipes.single().closed)
+        client.step(30_000)
         assertTrue(pipes.single().closed)
     }
 

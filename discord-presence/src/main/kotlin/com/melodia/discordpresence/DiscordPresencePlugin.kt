@@ -40,7 +40,12 @@ class DiscordPresencePlugin : MelodiaPlugin {
     }
 
     override fun onLoad(context: PluginContext) {
-        val ipc = DiscordIpcClient(APPLICATION_ID, ProcessHandle.current().pid(), context.logger)
+        val connector = platformConnector()
+        if (connector == null) {
+            context.logger.warn("Discord 听歌状态只支持 Windows 和 macOS")
+            return
+        }
+        val ipc = DiscordIpcClient(APPLICATION_ID, ProcessHandle.current().pid(), context.logger, connector)
         client = ipc
         ipc.start()
         context.extensions.playbackListener(listener)
